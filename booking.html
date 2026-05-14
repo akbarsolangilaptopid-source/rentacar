@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent A Car/Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <nav>
+        <div class="logo">
+            <p class="logo1">🚗 DriveEase</p>
+        </div>
+
+        <div class="links">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html">Cars</a></li>
+                <li  class="active"><a href="booking.html">Booking</a></li>
+                <li><a href="Favrt.html">Favorites</a></li>
+                <li><a href="Contactus.html">Contact us</a></li>
+            </ul>
+        </div>
+
+        <div class="mode">
+            <p id="Dark" onclick="darkmode()">Dark Mode</p>
+        </div>
+    </nav>
+    <div class="line"></div>
+
+<!-- End navbar here -->
+
+<!-- <div class="booking-form"> -->
+    <form id="booking-form" action="#">
+        <label for="Name">Name</label>
+        <input id="name" type="text" name="name" placeholder="Ener your name">
+
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="Enter your Email">
+
+        <label for="Phone-Number">Phone Number</label>
+        <input id="pNO" type="text" name="Phone-Number" placeholder="Enter your Mobile number ">
+
+        <label for="pick-date">PickUp date</label>
+        <input type="date" id="pickdate">
+
+        <label for="return-date">Return Date</label>
+        <input type="date" id="returnDate">
+
+        <label for="select-car">Select a Car</label>
+        <select name="" id="car-opt">
+            <option value="0">Choose a car</option>
+            <option value="1">Toyota Fortuner</option>
+            <option value="2">Hyundai Tucson</option>
+            <option value="3">Kia Sportage</option>
+            <option value="4">Haval H6</option>
+            <option value="5">Honda Civic</option>
+            <option value="6">Toyota Corolla</option>
+            <option value="7">Honda City</option>
+            <option value="8">Changan Alsvin</option>
+            <option value="9">Mercedes S-Class</option>
+            <option value="10">Audi A6</option>
+            <option value="11">BMW 7 Series</option>
+            <option value="12">Range Rover Vogue</option>
+        </select>
+
+        
+    </form>
+    <button id="confirm" onclick="validation()">Confirm</button>
+    <p id="msg"></p>
+<!-- </div> -->
+<script>
+    var username = document.getElementById('name')
+    var usermail = document.getElementById('email')
+    var userNo = document.getElementById('pNO')
+    var pickDate1 = document.getElementById('pickdate')
+    var returnDate1 = document.getElementById('returnDate')
+    var mesg = document.getElementById('msg')
+
+
+
+function validation() {
+    // Variables ko function ke andar nikaalein taake "current" value mile
+    var pDate = new Date(pickDate1.value);
+    var rDate = new Date(returnDate1.value);
+
+    // 1. Basic Fields Check
+    if (usermail.value == "" || userNo.value == "" || username.value == "") {
+        alert("Please fill all the fields");
+        return;
+    }
+
+    // 2. Number Length Check
+    if (userNo.value.length < 11) {
+        alert("Please enter a valid number (11 digits)");
+        return;
+    }
+
+    // 3. Date Validation (The Fix)
+    // getTime() se dates numbers mein convert ho jati hain, jo compare karna asaan hai
+    if (rDate.getTime() <= pDate.getTime()) {
+        alert("Return date must be after the pickup date!");
+        return;
+    }
+
+    // 4. Success
+    mesg.innerText = "Booking Confirm";
+    mesg.style.color = "green";
+}
+
+
+
+
+</script>
+
+
+
+
+    <script src="app.js"></script>
+</body> 
+</html>
